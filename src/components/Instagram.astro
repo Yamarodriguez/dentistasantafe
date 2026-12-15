@@ -1,7 +1,7 @@
 ---
 // «Clínica dental Santa Fe: nuestro Instagram» (Yama, 2026-12-15): abajo de todo en la portada.
-// Título, enlace al perfil, Instagram incrustado (540 px) y botón. Yama probó la versión ancha (1000 px) sin
-// enlace ni botón y pidió volver a esta (2026-12-15).
+// Título, Instagram incrustado (800 px) y botón; sin el enlace @… de arriba (Yama, 2026-12-15). Antes probó
+// 1000 px sin botón (no le gustó) y 540 px (se le quedó estrecho).
 // Con site.json > instagram_widget (dirección del iframe de LightWidget: cuadrícula con más publicaciones,
 // se actualiza sola cada 24 h) sale esa cuadrícula. Vacío → lo de siempre:
 // Usa el «Insertar» oficial de Instagram (blockquote + embed.js):
@@ -14,7 +14,6 @@ import { site } from '../lib/datos.js';
 const perfil = site.redes?.instagram;
 // Se aceptan los enlaces tal como los copia Instagram (con ?igsh=… detrás): se quita lo que sobra.
 const limpio = (u) => { const x = new URL(u); return `https://www.instagram.com${x.pathname.replace(/\/*$/, '/')}`; };
-const usuario = perfil?.replace(/\/+$/, '').split('/').pop();
 const widget = site.instagram_widget || null;
 const videos = (site.instagram_videos ?? []).map(limpio);
 const insertar = videos.length ? videos : [perfil];
@@ -23,7 +22,6 @@ const insertar = videos.length ? videos : [perfil];
   <section class="instagram" aria-labelledby="titulo-instagram">
     <div class="contenedor">
       <h2 id="titulo-instagram">Clínica dental Santa Fe: nuestro Instagram</h2>
-      <p><a href={perfil} target="_blank" rel="noopener">@{usuario}</a></p>
       {widget && (
         <iframe class="instagram-widget" data-src={widget} title={`Publicaciones de Instagram de ${site.nombre}`} scrolling="no"></iframe>
       )}

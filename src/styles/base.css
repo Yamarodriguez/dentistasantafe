@@ -468,11 +468,11 @@
 .web .instagram h2 { max-width: none; }
 .web .instagram h2::after { margin-inline: auto; }
 .web .instagram-fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 326px), 1fr)); gap: 1.5rem; align-items: start; margin-block: 1.5rem; }
-.web .instagram-perfil { grid-template-columns: minmax(0, 540px); justify-content: center; }
+.web .instagram-perfil { grid-template-columns: minmax(0, 800px); justify-content: center; }
 .web .instagram blockquote { margin: 0; padding: 2.5rem 1.25rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); }
 .web .instagram .botones { justify-content: center; }
 .web .instagram-widget { display: block; width: 100%; min-height: 300px; border: 0; overflow: hidden; margin-top: 1.5rem; }
 .web .instagram-caja { position: relative; overflow: hidden; }
 /* Mientras carga (o si no carga) Instagram deja su ventana con altura 0: se esconde y queda el enlace */
 .web .instagram iframe[height="0"] { opacity: 0; pointer-events: none; }
-.web .instagram iframe.instagram-media { width: 100% !important; min-width: 0 !important; margin: 0 auto !important; }
+.web .instagram iframe.instagram-media { width: 100% !important; max-width: none !important; min-width: 0 !important; margin: 0 auto !important; }

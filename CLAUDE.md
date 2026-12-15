@@ -183,8 +183,8 @@ clinicamanzanera.com): solo como **modelo** de estructura, no como competencia l
   logo). Opiniones: estrellas solo si la reseña real trae `estrellas`.
 
 ## Estado
-- **Instagram (Yama, 2026-12-15)**: abajo de todo en la portada, H2 «Clínica dental Santa Fe: nuestro Instagram», enlace
-  @…, perfil incrustado a 540 px y botón «Ver el perfil» (Yama probó a 1000 px sin enlace ni botón y volvió a esta) (`Instagram.astro`, «Insertar» oficial de Instagram: se
+- **Instagram (Yama, 2026-12-15)**: abajo de todo en la portada, H2 «Clínica dental Santa Fe: nuestro Instagram», perfil
+  incrustado a 800 px y botón «Ver el perfil», sin el enlace @… de arriba (antes probó 1000 px sin botón y 540 px) (`Instagram.astro`, «Insertar» oficial de Instagram: se
   actualiza solo, pero el nº de publicaciones lo fija Instagram) + enlace en el pie de todas las páginas. site.json >
   `instagram_videos` = enlaces de reels, si se quieren unos concretos. Más publicaciones = servicio aparte; recomendado
   LightWidget (gratis, sin límite de visitas, cada 24 h), Yama dice que sí (2026-12-15): hueco listo en site.json > `instagram_widget`, falta su código. Pide cuenta profesional y la conexión CADUCA (gratis no avisa; renovar en «Accounts»). COV no tiene bloque así.
