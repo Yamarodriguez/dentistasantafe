@@ -3,6 +3,7 @@
 // destacada y 4 ventajas; luego los H2 de paginas.json con su bloque de datos.
 import Base from '../layouts/Base.astro';
 import Secciones from '../components/Secciones.astro';
+import Instagram from '../components/Instagram.astro';
 import { site, enlaceTurno, pendiente, foto } from '../lib/datos.js';
 import { negrita } from '../lib/texto.js';
 import { existsSync } from 'node:fs';
@@ -56,4 +57,5 @@ const resumen = pagina.contenido?.resumen ?? [];
     )}
     <Secciones pagina={pagina} />
   </div>
+  <Instagram />
 </Base>

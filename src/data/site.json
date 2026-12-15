@@ -314,6 +314,10 @@
   "redes": {
     "instagram": "https://www.instagram.com/ignacio_vera_odontologia/"
   },
+  "_instagram_videos": "Enlaces de los reels que se ven abajo de la portada (Instagram > compartir > copiar enlace), mejor 3. Vacío = se inserta el perfil con sus últimas publicaciones.",
+  "instagram_videos": [],
+  "_instagram_widget": "LightWidget (Yama, 2026-12-15): la dirección https://cdn.lightwidget.com/widgets/….html del código que da al crear el widget. Vacío = perfil incrustado de Instagram.",
+  "instagram_widget": "",
   "formulario": {
     "_nota": "Web3Forms: access key gratuita creada con el correo de la clínica. Vacía = formulario desactivado.",
     "web3forms_key": ""
