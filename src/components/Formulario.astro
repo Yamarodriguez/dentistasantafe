@@ -1,19 +1,31 @@
 ---
 // Formulario de turno por AJAX (Web3Forms): el paciente no sale de la página y la
-// respuesta es en castellano. Sin access key en site.json > formulario, queda desactivado.
+// respuesta es en castellano. Sin access key en site.json > formulario, el pedido se manda por
+// WhatsApp: se abre el chat de la clínica con el mensaje ya escrito y lo envía el paciente.
+// Sin clave y sin WhatsApp, queda desactivado.
 import { site, tratamientos, pendiente } from '../lib/datos.js';
 
 const clave = site.formulario?.web3forms_key ?? '';
-const activo = clave.length > 0;
+const numero = (site.sedes[0]?.whatsapp ?? '').replace(/\D/g, '');
+const modo = clave ? 'correo' : numero ? 'whatsapp' : 'no';
+const porCorreo = modo !== 'whatsapp';
 ---
-<form class="formulario" id="form-turno" action="https://api.web3forms.com/submit" method="POST" data-activo={activo ? 'si' : 'no'}>
-  <input type="hidden" name="access_key" value={clave} />
-  <input type="hidden" name="subject" value={`Pedido de turno desde la web · ${site.nombre}`} />
-  <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+<form class="formulario" id="form-turno" action={porCorreo ? 'https://api.web3forms.com/submit' : `https://wa.me/${numero}`} method={porCorreo ? 'POST' : 'GET'} data-modo={modo}>
+  {porCorreo && (
+    <>
+      <input type="hidden" name="access_key" value={clave} />
+      <input type="hidden" name="subject" value={`Pedido de turno desde la web · ${site.nombre}`} />
+      <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    </>
+  )}
 
   <label>Nombre y apellido<input name="nombre" required autocomplete="name" /></label>
-  <label>Teléfono o WhatsApp<input name="telefono" type="tel" required autocomplete="tel" /></label>
-  <label>Correo (opcional)<input name="email" type="email" autocomplete="email" /></label>
+  {porCorreo && (
+    <>
+      <label>Teléfono o WhatsApp<input name="telefono" type="tel" required autocomplete="tel" /></label>
+      <label>Correo (opcional)<input name="email" type="email" autocomplete="email" /></label>
+    </>
+  )}
   <label>Tratamiento
     <select name="tratamiento">
       <option value="">Elegir una opción</option>
@@ -27,9 +39,10 @@ const activo = clave.length > 0;
     <span>Leí y acepto la <a href="/privacidad/">política de privacidad</a>.</span>
   </label>
   <div class="ancho">
-    <button class="boton" type="submit" disabled={!activo}>Pedir turno</button>
+    <button class="boton" type="submit" disabled={modo === 'no'}>{porCorreo ? 'Pedir turno' : 'Pedir turno por WhatsApp'}</button>
     <p class="estado" role="status" aria-live="polite">
-      {!activo && <span class="pendiente">{pendiente('formulario sin activar: falta la access key de Web3Forms con el correo de la clínica')}</span>}
+      {modo === 'whatsapp' && 'Se abre WhatsApp con el mensaje ya escrito, para revisarlo y enviarlo.'}
+      {modo === 'no' && <span class="pendiente">{pendiente('formulario sin activar: falta el WhatsApp o el correo de la clínica')}</span>}
     </p>
   </div>
 </form>
@@ -37,11 +50,27 @@ const activo = clave.length > 0;
 <script is:inline>
   (() => {
     const f = document.getElementById('form-turno');
-    if (!f || f.dataset.activo !== 'si') return;
+    if (!f || f.dataset.modo === 'no') return;
     const estado = f.querySelector('.estado');
     const boton = f.querySelector('button');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (f.dataset.modo === 'whatsapp') {
+        const d = new FormData(f);
+        const dato = (n) => String(d.get(n) ?? '').trim();
+        const texto = [
+          'Hola, quiero pedir un turno.',
+          `Nombre: ${dato('nombre')}`,
+          dato('tratamiento') && `Tratamiento: ${dato('tratamiento')}`,
+          dato('mensaje') && `Mensaje: ${dato('mensaje')}`,
+        ].filter(Boolean).join('\n');
+        const url = `${f.action}?text=${encodeURIComponent(texto)}`;
+        const w = window.open(url, '_blank');
+        if (w) w.opener = null;
+        else location.href = url;
+        estado.textContent = 'Se abrió WhatsApp con el pedido escrito: falta enviarlo desde ahí.';
+        return;
+      }
       boton.disabled = true;
       estado.textContent = 'Enviando…';
       try {

@@ -30,7 +30,7 @@ la página del equipo pasa a **/odontologos-santa-fe/** (Yama, 2026-11-16, «sí
 /dentistas-santa-fe/ y /equipo/ (netlify.toml con force + astro.config), contenido/odontologos-santa-fe.json,
 title «Odontólogos en Santa Fe: título y matrícula del equipo», H1 «Odontólogos en Santa Fe: nuestro equipo»,
 menú y pie «Odontólogos», botones «Ver nuestros odontólogos». Lo de abajo que cite /dentistas-santa-fe/ o el
-menú «Dentistas» está superado. Tras subirlo: pedir indexar /odontologos-santa-fe/ en Search Console) + odontólogo Santa Fe; sin datos de volumen. URL de tratamiento con
+menú «Dentistas» está superado. /odontologos-santa-fe/ ya indexada en Search Console (Yama, 2026-11-30)) + odontólogo Santa Fe; sin datos de volumen. URL de tratamiento con
 ciudad: `/implantes-dentales-santa-fe/`. Sin páginas de sede: contacto en `/contacto/`.
 Textos de la web: español de Argentina **con vos** (recomendado, sin confirmar): «turno»,
 «odontólogo», «tratamiento de conducto», «guardia», «matrícula», «ortopedia», «operatoria»,
@@ -183,6 +183,13 @@ clinicamanzanera.com): solo como **modelo** de estructura, no como competencia l
   logo). Opiniones: estrellas solo si la reseña real trae `estrellas`.
 
 ## Estado
+- **Formulario por WhatsApp (2026-12-15)**: sin clave de Web3Forms, `Formulario.astro` abre el WhatsApp de la clínica con
+  el pedido escrito (nombre, tratamiento, mensaje); con clave en site.json vuelve solo al envío por correo. La portada está
+  en el tope de «clínica dental» (14): no añadirla en el formulario. Falta el texto de /privacidad/ (la casilla la enlaza).
+- **Search Console, 1.er análisis (2026-11-30)** → `informes/search-console-2026-11-30.md`: 15-28 nov, 32 clics /
+  924 impresiones; 27 clics de España (casi seguro propios), ~5 reales de Argentina (324 impr., pos. 20). Locales en
+  pág. 1-3 (odontopediatra 10, ortodoncia 27, odontólogo 29). Problemas bucales = 52 % de impresiones, pos. 50-90,
+  0 clics. No tocar textos aún; próxima revisión fin de diciembre con filtro País = Argentina.
 - **Problemas bucales (Yama, 2026-11-16: «Sí, empieza»)**: sección informativa por síntoma para captar búsquedas de
   toda Argentina y llevar a los tratamientos. Tipo `problema` en paginas.json, plantilla `src/plantillas/Problema.astro`
   (migas › Problemas bucales, resumen, secciones, relacionados, mapa, FAQ, aviso «ante una urgencia, guardia»),
